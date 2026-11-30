@@ -136,8 +136,8 @@ var countdownTimer = setInterval('secondPassed()', 1000);
 <!--quiz start-->
 <?php
 if(@$_GET['q']== 'quiz' && @$_GET['step']== 2) {
-$eid=@$_GET['eid'];
-$sn=@$_GET['n'];
+$eid=mysqli_real_escape_string($con,@$_GET['eid']);
+$sn=mysqli_real_escape_string($con,@$_GET['n']);
 $total=@$_GET['t'];
 $q=mysqli_query($con,"SELECT * FROM questions WHERE eid='$eid' AND sn='$sn' " );
 echo '<div class="panel" style="margin:5%">';
@@ -163,7 +163,7 @@ echo'<br /><button type="submit" class="btn btn-primary"><span class="glyphicon 
 //result display
 if(@$_GET['q']== 'result' && @$_GET['eid']) 
 {
-$eid=@$_GET['eid'];
+$eid=mysqli_real_escape_string($con,@$_GET['eid']);
 $q=mysqli_query($con,"SELECT * FROM history WHERE eid='$eid' AND email='$email' " )or die('Error157');
 echo  '<div class="panel">
 <center><h1 class="title" style="color:#660033">Result</h1><center><br /><table class="table table-striped title1" style="font-size:20px;font-weight:1000;">';
